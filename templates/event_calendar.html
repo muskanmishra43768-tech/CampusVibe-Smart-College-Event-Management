@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Calendar | CampusVibe</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#faf7ff;color:#392653}
+.sidebar{position:fixed;width:245px;height:100vh;background:white;padding:28px 18px;box-shadow:4px 0 25px #60418a12}
+.logo{font-size:23px;font-weight:800;color:#7542bd;margin:0 10px 35px}
+.logo span{color:#ec68a8}
+.menu a{display:block;text-decoration:none;color:#796b8c;padding:13px 15px;border-radius:12px;margin-bottom:7px;font-size:13px;font-weight:600}
+.menu a:hover,.menu a.active{background:#f1e8ff;color:#814ec4}
+.main{margin-left:245px;padding:35px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.topbar h1{font-size:27px;color:#49306c}
+.profile{background:white;padding:11px 17px;border-radius:25px;font-size:13px}
+.welcome{background:linear-gradient(120deg,#8351cc,#e66ca9);padding:30px;border-radius:22px;color:white;margin-bottom:28px}
+.welcome h2{font-size:24px;margin-bottom:8px}
+.welcome p{font-size:13px;opacity:.9}
+.calendar-card{background:white;padding:25px;border-radius:20px;box-shadow:0 8px 25px #67428d10}
+.calendar-card h2{font-size:20px;color:#67409f;margin-bottom:20px}
+.event{display:flex;gap:20px;align-items:center;padding:19px 10px;border-bottom:1px solid #f0eaf7}
+.event:last-child{border:0}
+.date{min-width:75px;background:#f1e8ff;color:#804bc0;border-radius:14px;text-align:center;padding:12px 7px}
+.date strong{display:block;font-size:23px}
+.date small{font-size:11px}
+.info h3{font-size:15px;color:#513474;margin-bottom:6px}
+.info p{font-size:12px;color:#887b98;line-height:1.8}
+.btn{display:inline-block;background:linear-gradient(120deg,#8651d5,#ed69a8);color:white;text-decoration:none;padding:9px 15px;border-radius:20px;font-size:11px;margin-left:auto}
+.empty{text-align:center;padding:45px;color:#887b98}
+@media(max-width:750px){.sidebar{width:70px;padding:20px 8px}.logo{font-size:0}.logo:first-letter{font-size:22px}.menu a{font-size:0;text-align:center}.main{margin-left:70px;padding:18px}.topbar h1{font-size:20px}.event{flex-wrap:wrap}.btn{margin-left:0}}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+ <div class="logo">Campus<span>Vibe</span> 🎓</div>
+ <div class="menu">
+  <a href="{{ url_for('student_dashboard') }}">🏠 Dashboard</a>
+  <a href="{{ url_for('events') }}">🎉 Explore Events</a>
+  <a href="{{ url_for('my_registrations') }}">📋 My Registrations</a>
+  <a href="{{ url_for('my_qr_pass') }}">🎟️ My QR Pass</a>
+  <a href="{{ url_for('event_calendar') }}" class="active">📅 Event Calendar</a>
+  <a href="{{ url_for('my_wishlist') }}">💜 My Wishlist</a>
+  <a href="{{ url_for('leaderboard') }}">🏆 Leaderboard</a>
+  <a href="{{ url_for('my_profile') }}">👤 My Profile</a>
+  <a href="{{ url_for('logout') }}">🚪 Logout</a>
+ </div>
+</aside>
+
+<main class="main">
+
+ <div class="topbar">
+  <h1>Event Calendar 📅</h1>
+  <div class="profile">👋 {{ session.get('name','Student') }}</div>
+ </div>
+
+ <section class="welcome">
+  <h2>Never Miss an Event! 🎉</h2>
+  <p>Explore upcoming campus events and plan your participation.</p>
+ </section>
+
+ <section class="calendar-card">
+  <h2>Upcoming Campus Events</h2>
+
+  {% if events %}
+   {% for event in events %}
+   <div class="event">
+    <div class="date">
+     <strong>{{ event.event_date[8:10] if event.event_date and event.event_date|length >= 10 else '--' }}</strong>
+     <small>{{ event.event_date[:7] if event.event_date else 'TBA' }}</small>
+    </div>
+
+    <div class="info">
+     <h3>{{ event.title }}</h3>
+     <p>🕒 {{ event.event_time or 'Time TBA' }}<br>
+     📍 {{ event.venue or 'Venue TBA' }}</p>
+    </div>
+
+    <a class="btn" href="{{ url_for('event_details',event_id=event.id) }}">View Event →</a>
+   </div>
+   {% endfor %}
+  {% else %}
+   <div class="empty">
+    <h2>📅 No Upcoming Events</h2>
+    <p>New events will appear here soon!</p>
+   </div>
+  {% endif %}
+
+ </section>
+
+</main>
+</body>
+</html>

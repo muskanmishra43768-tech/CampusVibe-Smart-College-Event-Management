@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist | CampusVibe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/student-pages.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .page-content { padding: 30px; }
+
+        .page-heading { margin-bottom: 25px; }
+        .page-heading h1 { color: #49245f; font-size: 28px; }
+        .page-heading p { color: #8b7898; margin-top: 7px; }
+
+        .wishlist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(270px,1fr));
+            gap: 22px;
+        }
+
+        .wishlist-card {
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid #f1e4fa;
+            box-shadow: 0 8px 25px rgba(112,65,145,.09);
+            transition: .3s;
+        }
+
+        .wishlist-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(112,65,145,.15);
+        }
+
+        .wishlist-banner {
+            height: 125px;
+            background: linear-gradient(135deg,#d8b4fe,#fbcfe8,#c4b5fd);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .wishlist-banner i {
+            font-size: 45px;
+            color: white;
+        }
+
+        .heart-icon {
+            position: absolute;
+            top: 15px;
+            right: 17px;
+            background: white;
+            color: #e65c91;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+        }
+
+        .wishlist-body { padding: 20px; }
+
+        .category {
+            display: inline-block;
+            background: #f6eaff;
+            color: #9853bf;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .wishlist-body h3 {
+            color: #49245f;
+            margin-bottom: 14px;
+            font-size: 19px;
+        }
+
+        .event-detail {
+            display: flex;
+            gap: 10px;
+            color: #807187;
+            font-size: 14px;
+            margin: 11px 0;
+        }
+
+        .event-detail i { color: #ad61ce; width: 17px; }
+
+        .wishlist-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .view-btn, .remove-btn {
+            flex: 1;
+            text-align: center;
+            padding: 11px 8px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .view-btn {
+            background: linear-gradient(135deg,#a855d4,#e17db4);
+            color: white;
+        }
+
+        .remove-btn {
+            background: #fff0f3;
+            color: #d94c70;
+            border: none;
+            cursor: pointer;
+        }
+
+        .empty-state {
+            background: white;
+            padding: 55px 20px;
+            text-align: center;
+            border-radius: 22px;
+            color: #8b7898;
+        }
+
+        .empty-state i {
+            font-size: 55px;
+            color: #e58bb5;
+            margin-bottom: 18px;
+        }
+
+        @media(max-width:600px) {
+            .page-content { padding: 18px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page-content">
+
+    <div class="page-heading">
+        <h1><i class="fa-solid fa-heart"></i> My Wishlist</h1>
+        <p>Your favourite events are waiting for you! 💜</p>
+    </div>
+
+    {% if events %}
+
+    <div class="wishlist-grid">
+
+        {% for event in events %}
+
+        <div class="wishlist-card">
+
+            <div class="wishlist-banner">
+                <i class="fa-solid fa-calendar-star"></i>
+
+                <div class="heart-icon">
+                    <i class="fa-solid fa-heart"></i>
+                </div>
+            </div>
+
+            <div class="wishlist-body">
+
+                <span class="category">
+                    {{ event.category or 'Campus Event' }}
+                </span>
+
+                <h3>{{ event.title }}</h3>
+
+                <div class="event-detail">
+                    <i class="fa-regular fa-calendar"></i>
+                    {{ event.event_date or 'Date not announced' }}
+                </div>
+
+                <div class="event-detail">
+                    <i class="fa-regular fa-clock"></i>
+                    {{ event.event_time or 'Time not announced' }}
+                </div>
+
+                <div class="event-detail">
+                    <i class="fa-solid fa-location-dot"></i>
+                    {{ event.venue or 'Venue not announced' }}
+                </div>
+
+                <div class="wishlist-actions">
+
+                    <a href="{{ url_for('event_details', event_id=event.id) }}"
+                       class="view-btn">
+                        <i class="fa-solid fa-eye"></i> View Event
+                    </a>
+
+                    <form method="POST"
+                          action="{{ url_for('toggle_wishlist', event_id=event.id) }}"
+                          onsubmit="return confirm('Remove this event from your wishlist?');"
+                          style="flex:1;">
+
+                        <button type="submit" class="remove-btn" style="width:100%;">
+                            <i class="fa-solid fa-trash"></i> Remove
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        <i class="fa-regular fa-heart"></i>
+        <h2>Your Wishlist is Empty!</h2>
+        <p>Save events you love and find them here whenever you need them.</p>
+
+        <a href="{{ url_for('events') }}"
+           class="view-btn"
+           style="display:inline-block;margin-top:18px;padding:12px 22px;">
+            <i class="fa-solid fa-compass"></i> Discover Events
+        </a>
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

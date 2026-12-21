@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CampusVibe | Discover. Connect. Celebrate.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root {
+    --purple: #7944c8;
+    --dark: #29163d;
+    --pink: #ed76ae;
+    --lavender: #f3eaff;
+    --text: #776982;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: #fffaff;
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Outfit', sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* NAVBAR */
+
+.navbar {
+    width: 100%;
+    padding: 17px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,.94);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 3px 20px rgba(80,40,110,.05);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--dark);
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.logo-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 14px;
+    background: linear-gradient(135deg,#a16be0,#ef83b9);
+    color: white;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 15px #d9b3ed;
+}
+
+.logo span {
+    color: var(--purple);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 33px;
+}
+
+.nav-links a {
+    color: #655671;
+    font-size: 14px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--pink);
+}
+
+.nav-buttons {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.login-btn {
+    color: var(--purple);
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.signup-btn {
+    background: linear-gradient(135deg,#8950d0,#e77eae);
+    color: white;
+    padding: 12px 21px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 6px 16px rgba(153,87,190,.2);
+    transition: .3s;
+}
+
+.signup-btn:hover {
+    transform: translateY(-3px);
+}
+
+.menu-btn {
+    display: none;
+    font-size: 23px;
+    color: var(--purple);
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 620px;
+    padding: 80px 8% 90px;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 40px;
+    background:
+        radial-gradient(circle at 85% 15%,#f7dff0 0,transparent 27%),
+        radial-gradient(circle at 5% 90%,#eee2ff 0,transparent 30%),
+        #fffaff;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 620px;
+    animation: fadeUp .9s ease;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: #f4eaff;
+    color: #8950c1;
+    padding: 10px 17px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.eyebrow i {
+    color: #e77bad;
+}
+
+.hero h1 {
+    font-size: clamp(42px,5.2vw,68px);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -2px;
+    color: #2e1941;
+}
+
+.hero h1 span {
+    background: linear-gradient(90deg,#8d50d2,#e67cb0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-content > p {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #81728d;
+    max-width: 510px;
+    margin: 23px 0 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.primary-btn {
+    padding: 15px 25px;
+    border-radius: 13px;
+    color: white;
+    font-weight: 700;
+    background: linear-gradient(135deg,#9254d3,#e77bb0);
+    box-shadow: 0 10px 25px rgba(157,83,194,.23);
+    transition: .3s;
+}
+
+.primary-btn:hover {
+    transform: translateY(-4px);
+}
+
+.secondary-btn {
+    padding: 15px 25px;
+    border-radius: 13px;
+    color: #8251b6;
+    font-weight: 700;
+    border: 1.5px solid #dfc6ef;
+    background: white;
+    transition: .3s;
+}
+
+.secondary-btn:hover {
+    background: #f7efff;
+}
+
+.hero-note {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 35px;
+    color: #8c7d96;
+    font-size: 13px;
+}
+
+.avatar-stack {
+    display: flex;
+}
+
+.avatar-stack span {
+    width: 31px;
+    height: 31px;
+    border-radius: 50%;
+    background: linear-gradient(135deg,#e7a2d1,#9870d3);
+    border: 2px solid white;
+    margin-left: -8px;
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 10px;
+}
+
+.avatar-stack span:first-child {
+    margin-left: 0;
+}
+
+/* HERO VISUAL */
+
+.hero-visual {
+    position: relative;
+    min-height: 440px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.visual-circle {
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: linear-gradient(145deg,#ead6ff,#ffd8ed);
+    position: relative;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 25px 70px rgba(163,104,199,.17);
+}
+
+.visual-inner {
+    width: 255px;
+    height: 255px;
+    border-radius: 50%;
+    background: linear-gradient(145deg,#a978df,#e78cb9);
+    display: grid;
+    place-items: center;
+    color: white;
+    font-size: 100px;
+    box-shadow: inset 0 5px 30px rgba(255,255,255,.3);
+}
+
+.floating-card {
+    position: absolute;
+    background: white;
+    padding: 15px 18px;
+    border-radius: 17px;
+    box-shadow: 0 12px 35px rgba(74,39,98,.12);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: float 4s ease-in-out infinite;
+}
+
+.floating-card i {
+    width: 42px;
+    height: 42px;
+    border-radius: 13px;
+    display: grid;
+    place-items: center;
+    background: #f4e9ff;
+    color: #9856ca;
+    font-size: 19px;
+}
+
+.floating-card strong {
+    display: block;
+    color: #3b254b;
+    font-size: 13px;
+}
+
+.floating-card small {
+    color: #a090ac;
+    font-size: 11px;
+}
+
+.card-one {
+    top: 50px;
+    left: -10px;
+}
+
+.card-two {
+    right: -10px;
+    bottom: 75px;
+    animation-delay: 1s;
+}
+
+.sparkle {
+    position: absolute;
+    color: #dc80b5;
+    font-size: 30px;
+}
+
+.sparkle-one { top: 20px; right: 55px; }
+.sparkle-two { bottom: 30px; left: 50px; }
+
+/* COMMON SECTION */
+
+.section {
+    padding: 85px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-heading span {
+    color: #c06cc0;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    color: #301a43;
+    font-size: clamp(30px,4vw,42px);
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: #8a7a95;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* FEATURES */
+
+.features {
+    background: white;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 22px;
+}
+
+.feature-card {
+    padding: 30px 23px;
+    border-radius: 22px;
+    background: #fffaff;
+    border: 1px solid #f0e3f7;
+    transition: .3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(117,67,151,.11);
+}
+
+.feature-icon {
+    width: 57px;
+    height: 57px;
+    border-radius: 17px;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+    margin-bottom: 22px;
+}
+
+.feature-card:nth-child(1) .feature-icon {
+    background: #f1e6ff;
+    color: #9558ca;
+}
+
+.feature-card:nth-child(2) .feature-icon {
+    background: #ffe8f2;
+    color: #dc73a5;
+}
+
+.feature-card:nth-child(3) .feature-icon {
+    background: #e8edff;
+    color: #6f85d5;
+}
+
+.feature-card:nth-child(4) .feature-icon {
+    background: #e5f8ed;
+    color: #45a978;
+}
+
+.feature-card h3 {
+    font-size: 18px;
+    color: #39224a;
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: #91829a;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* CATEGORIES */
+
+.categories {
+    background: linear-gradient(180deg,#fffaff,#faf4ff);
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+}
+
+.category-card {
+    text-align: center;
+    padding: 30px 15px;
+    border-radius: 22px;
+    background: white;
+    border: 1px solid #f0e5f8;
+    transition: .3s;
+}
+
+.category-card:hover {
+    transform: translateY(-7px) rotate(-1deg);
+}
+
+.category-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 18px;
+    border-radius: 23px;
+    display: grid;
+    place-items: center;
+    font-size: 29px;
+}
+
+.category-card:nth-child(1) .category-icon {
+    background: #f0e5ff;
+    color: #9555c9;
+}
+
+.category-card:nth-child(2) .category-icon {
+    background: #ffe5ef;
+    color: #dd72a6;
+}
+
+.category-card:nth-child(3) .category-icon {
+    background: #e5edff;
+    color: #6886d6;
+}
+
+.category-card:nth-child(4) .category-icon {
+    background: #e3f7e9;
+    color: #4ca779;
+}
+
+.category-card h3 {
+    font-size: 17px;
+    color: #412751;
+    margin-bottom: 7px;
+}
+
+.category-card p {
+    font-size: 12px;
+    color: #9a8aa3;
+}
+
+/* HOW IT WORKS */
+
+.steps {
+    background: white;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 20px;
+    position: relative;
+}
+
+.step-card {
+    text-align: center;
+    padding: 25px 18px;
+    position: relative;
+}
+
+.step-number {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 20px;
+    border-radius: 21px;
+    background: linear-gradient(135deg,#a675df,#e989b9);
+    color: white;
+    font-size: 23px;
+    box-shadow: 0 10px 25px rgba(157,83,194,.2);
+}
+
+.step-card h3 {
+    color: #3a234c;
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.step-card p {
+    color: #91829b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* CTA */
+
+.cta {
+    padding: 65px 8%;
+}
+
+.cta-box {
+    background: linear-gradient(120deg,#8450c6,#bb70c9,#e982b3);
+    border-radius: 30px;
+    padding: 65px 25px;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.cta-box::before,
+.cta-box::after {
+    content: "✦";
+    position: absolute;
+    font-size: 140px;
+    opacity: .12;
+}
+
+.cta-box::before {
+    left: 40px;
+    top: -30px;
+}
+
+.cta-box::after {
+    right: 40px;
+    bottom: -55px;
+}
+
+.cta-box h2 {
+    font-size: clamp(28px,4vw,42px);
+    margin-bottom: 14px;
+}
+
+.cta-box p {
+    opacity: .9;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+.cta-box a {
+    display: inline-block;
+    padding: 14px 25px;
+    border-radius: 12px;
+    background: white;
+    color: #8950bf;
+    font-weight: 800;
+    transition: .3s;
+}
+
+.cta-box a:hover {
+    transform: translateY(-4px);
+}
+
+/* FOOTER */
+
+.footer {
+    background: #281638;
+    color: white;
+    padding: 60px 8% 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 40px;
+}
+
+.footer .logo {
+    color: white;
+    margin-bottom: 18px;
+}
+
+.footer-about p {
+    color: #c0b0ca;
+    font-size: 13px;
+    line-height: 1.9;
+    max-width: 300px;
+}
+
+.footer h3 {
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    display: grid;
+    gap: 13px;
+}
+
+.footer-links a {
+    color: #c0b0ca;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.footer-links a:hover {
+    color: #ed9bc5;
+}
+
+.social-links {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.social-links a {
+    width: 36px;
+    height: 36px;
+    border-radius: 11px;
+    background: #432951;
+    color: white;
+    display: grid;
+    place-items: center;
+    transition: .3s;
+}
+
+.social-links a:hover {
+    background: #a65bc8;
+    transform: translateY(-4px);
+}
+
+.footer-bottom {
+    border-top: 1px solid #493451;
+    padding-top: 23px;
+    text-align: center;
+    color: #aa9ab4;
+    font-size: 12px;
+}
+
+/* ANIMATIONS */
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-13px); }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .feature-grid,
+    .category-grid,
+    .steps-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .hero {
+        padding-left: 5%;
+        padding-right: 5%;
+    }
+
+    .visual-circle {
+        width: 290px;
+        height: 290px;
+    }
+
+    .visual-inner {
+        width: 215px;
+        height: 215px;
+        font-size: 75px;
+    }
+}
+
+@media(max-width:750px) {
+    .navbar { padding: 14px 5%; }
+
+    .menu-btn { display: block; }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 75px;
+        left: 0;
+        width: 100%;
+        padding: 25px;
+        background: white;
+        flex-direction: column;
+        gap: 22px;
+        box-shadow: 0 10px 20px rgba(60,30,80,.1);
+    }
+
+    .nav-links.active { display: flex; }
+
+    .nav-buttons { display: none; }
+
+    .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 65px 7%;
+    }
+
+    .hero-content {
+        margin: auto;
+    }
+
+    .hero-content > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons,
+    .hero-note {
+        justify-content: center;
+    }
+
+    .hero-visual {
+        min-height: 370px;
+    }
+
+    .card-one { left: 0; }
+    .card-two { right: 0; }
+
+    .footer-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+}
+
+@media(max-width:500px) {
+    .feature-grid,
+    .category-grid,
+    .steps-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section { padding: 65px 6%; }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .visual-circle {
+        width: 260px;
+        height: 260px;
+    }
+
+    .visual-inner {
+        width: 190px;
+        height: 190px;
+        font-size: 65px;
+    }
+
+    .floating-card {
+        padding: 10px;
+    }
+
+    .floating-card i {
+        width: 35px;
+        height: 35px;
+    }
+
+    .cta-box {
+        padding: 50px 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar">
+
+    <a href="{{ url_for('home') }}" class="logo">
+        <div class="logo-icon">
+            <i class="fa-solid fa-bolt"></i>
+        </div>
+        Campus<span>Vibe.</span>
+    </a>
+
+    <div class="nav-links" id="navLinks">
+        <a href="{{ url_for('home') }}">Home</a>
+        <a href="{{ url_for('events') }}">Explore Events</a>
+        <a href="{{ url_for('about') }}">About Us</a>
+
+        {% if session.get('role') == 'student' %}
+            <a href="{{ url_for('student_dashboard') }}">Dashboard</a>
+        {% elif session.get('role') == 'admin' %}
+            <a href="{{ url_for('admin_dashboard') }}">Dashboard</a>
+        {% endif %}
+    </div>
+
+    <div class="nav-buttons">
+
+        {% if session.get('user_id') %}
+
+            <a href="{{ url_for('logout') }}" class="login-btn">
+                Logout
+            </a>
+
+            {% if session.get('role') == 'student' %}
+                <a href="{{ url_for('student_dashboard') }}" class="signup-btn">
+                    My Dashboard <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            {% elif session.get('role') == 'admin' %}
+                <a href="{{ url_for('admin_dashboard') }}" class="signup-btn">
+                    Admin Panel <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            {% endif %}
+
+        {% else %}
+
+            <a href="{{ url_for('login') }}" class="login-btn">
+                Login
+            </a>
+
+            <a href="{{ url_for('register') }}" class="signup-btn">
+                Get Started <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        {% endif %}
+
+    </div>
+
+    <div class="menu-btn" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars"></i>
+    </div>
+
+</nav>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            <i class="fa-solid fa-sparkles"></i>
+            YOUR CAMPUS. YOUR COMMUNITY. YOUR VIBE.
+        </div>
+
+        <h1>
+            Make Your Campus Life
+            <span>Unforgettable.</span>
+        </h1>
+
+        <p>
+            Discover exciting college events, explore your interests,
+            connect with amazing people and create memories that last forever.
+            Your next campus adventure starts here!
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{{ url_for('events') }}" class="primary-btn">
+                Explore Events
+                <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            {% if not session.get('user_id') %}
+                <a href="{{ url_for('register') }}" class="secondary-btn">
+                    Join CampusVibe
+                    <i class="fa-solid fa-user-plus"></i>
+                </a>
+            {% else %}
+                {% if session.get('role') == 'student' %}
+                    <a href="{{ url_for('student_dashboard') }}" class="secondary-btn">
+                        My Dashboard
+                    </a>
+                {% endif %}
+            {% endif %}
+
+        </div>
+
+        <div class="hero-note">
+
+            <div class="avatar-stack">
+                <span><i class="fa-solid fa-user"></i></span>
+                <span><i class="fa-solid fa-user"></i></span>
+                <span><i class="fa-solid fa-user"></i></span>
+                <span><i class="fa-solid fa-plus"></i></span>
+            </div>
+
+            <span>
+                Discover events. Make memories. Have fun!
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-visual">
+
+        <div class="visual-circle">
+            <div class="visual-inner">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+        </div>
+
+        <div class="floating-card card-one">
+            <i class="fa-solid fa-calendar-check"></i>
+            <div>
+                <strong>Easy Registration</strong>
+                <small>Join events in seconds</small>
+            </div>
+        </div>
+
+        <div class="floating-card card-two">
+            <i class="fa-solid fa-award"></i>
+            <div>
+                <strong>Earn Certificates</strong>
+                <small>Celebrate your achievements</small>
+            </div>
+        </div>
+
+        <span class="sparkle sparkle-one">✦</span>
+        <span class="sparkle sparkle-two">✧</span>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="section features">
+
+    <div class="section-heading">
+        <span>WHY CAMPUSVIBE?</span>
+        <h2>Everything Your Campus Needs</h2>
+        <p>
+            One platform to discover, participate and celebrate
+            your college experiences.
+        </p>
+    </div>
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fa-solid fa-compass"></i>
+            </div>
+            <h3>Discover Events</h3>
+            <p>
+                Find exciting college events, workshops, competitions
+                and activities in one place.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fa-solid fa-ticket"></i>
+            </div>
+            <h3>Easy Registration</h3>
+            <p>
+                Register for your favourite events with a simple
+                and convenient process.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fa-solid fa-qrcode"></i>
+            </div>
+            <h3>Smart QR Pass</h3>
+            <p>
+                Get your digital QR pass and enjoy a smoother
+                event check-in experience.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">
+                <i class="fa-solid fa-certificate"></i>
+            </div>
+            <h3>Digital Certificates</h3>
+            <p>
+                Access your participation certificates
+                and keep your achievements.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+
+<section class="section categories">
+
+    <div class="section-heading">
+        <span>EXPLORE YOUR INTERESTS</span>
+        <h2>Something for Everyone</h2>
+        <p>
+            Whatever your passion is, there is always something
+            happening on campus.
+        </p>
+    </div>
+
+    <div class="category-grid">
+
+        <div class="category-card">
+            <div class="category-icon">
+                <i class="fa-solid fa-laptop-code"></i>
+            </div>
+            <h3>Technology</h3>
+            <p>Hackathons, coding & innovation</p>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">
+                <i class="fa-solid fa-music"></i>
+            </div>
+            <h3>Cultural</h3>
+            <p>Music, dance & celebrations</p>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">
+                <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h3>Sports</h3>
+            <p>Competitions & tournaments</p>
+        </div>
+
+        <div class="category-card">
+            <div class="category-icon">
+                <i class="fa-solid fa-lightbulb"></i>
+            </div>
+            <h3>Workshops</h3>
+            <p>Learn, grow & explore</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- HOW IT WORKS -->
+
+<section class="section steps">
+
+    <div class="section-heading">
+        <span>GET STARTED</span>
+        <h2>Your Campus Journey in 4 Steps</h2>
+        <p>
+            Getting involved in campus activities has never been easier.
+        </p>
+    </div>
+
+    <div class="steps-grid">
+
+        <div class="step-card">
+            <div class="step-number">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+            <h3>Discover</h3>
+            <p>Explore exciting events and find what interests you.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">
+                <i class="fa-solid fa-pen-to-square"></i>
+            </div>
+            <h3>Register</h3>
+            <p>Choose your favourite event and register online.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">
+                <i class="fa-solid fa-qrcode"></i>
+            </div>
+            <h3>Participate</h3>
+            <p>Use your QR pass to check in and enjoy the event.</p>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">
+                <i class="fa-solid fa-award"></i>
+            </div>
+            <h3>Celebrate</h3>
+            <p>Get your certificate and celebrate your achievements.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+
+<section class="cta">
+
+    <div class="cta-box">
+
+        <h2>Ready to Make Some Memories? ✨</h2>
+
+        <p>
+            Don't just attend college. Experience it!
+            Discover your next favourite campus event today.
+        </p>
+
+        {% if session.get('user_id') %}
+            <a href="{{ url_for('events') }}">
+                Explore Events <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        {% else %}
+            <a href="{{ url_for('register') }}">
+                Join CampusVibe <i class="fa-solid fa-arrow-right"></i>
+            </a>
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-grid">
+
+        <div class="footer-about">
+
+            <a href="{{ url_for('home') }}" class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                Campus<span>Vibe.</span>
+            </a>
+
+            <p>
+                CampusVibe is your smart college event management
+                platform. Discover events, connect with your campus
+                community and create unforgettable memories.
+            </p>
+
+            <div class="social-links">
+                <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <div class="footer-links">
+                <a href="{{ url_for('home') }}">Home</a>
+                <a href="{{ url_for('about') }}">About Us</a>
+                <a href="{{ url_for('events') }}">Explore Events</a>
+                <a href="{{ url_for('login') }}">Login</a>
+            </div>
+        </div>
+
+        <div>
+            <h3>Explore</h3>
+            <div class="footer-links">
+                <a href="{{ url_for('events') }}">Technology Events</a>
+                <a href="{{ url_for('events') }}">Cultural Events</a>
+                <a href="{{ url_for('events') }}">Sports Events</a>
+                <a href="{{ url_for('events') }}">Workshops</a>
+            </div>
+        </div>
+
+        <div>
+            <h3>Get Started</h3>
+            <div class="footer-links">
+                <a href="{{ url_for('register') }}">Create Account</a>
+                <a href="{{ url_for('login') }}">Student Login</a>
+                <a href="{{ url_for('about') }}">Learn More</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 CampusVibe. All Rights Reserved. Made with
+        <i class="fa-solid fa-heart" style="color:#ed83b4;"></i>
+        for Campus Life.
+    </div>
+
+</footer>
+
+
+<script>
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+</script>
+
+</body>
+</html>

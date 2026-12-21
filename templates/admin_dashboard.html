@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard | CampusVibe</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#f4f5fa;color:#29334a}
+.sidebar{position:fixed;width:250px;height:100vh;background:#20243b;padding:27px 17px;color:white}
+.logo{font-size:23px;font-weight:800;margin:0 10px 35px}
+.logo span{color:#df86cf}
+.menu a{display:block;color:#f0eaff;text-decoration:none;padding:13px 14px;border-radius:10px;margin-bottom:7px;font-size:13px}
+.menu a:hover,.menu a.active{background:#514477;color:#ffffff}
+.main{margin-left:250px;padding:35px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.topbar h1{font-size:26px}
+.topbar-actions{display:flex;align-items:center;gap:12px}.admin{background:white;padding:11px 17px;border-radius:10px;font-size:12px}
+.hero{background:linear-gradient(120deg,#51418b,#a45e9c);padding:30px;border-radius:16px;color:white;margin-bottom:25px}
+.hero h2{font-size:24px;margin-bottom:8px}
+.hero p{font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:25px}
+.stat{background:white;padding:22px;border-radius:14px;box-shadow:0 5px 20px #29334a0b}
+.stat .icon{font-size:27px}
+.stat p{font-size:12px;color:#858ba0;margin-top:12px}
+.stat h3{font-size:27px;color:#51418b;margin-top:5px}
+.section{background:white;padding:24px;border-radius:14px;box-shadow:0 5px 20px #29334a0b}
+.section h2{font-size:18px;margin-bottom:20px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.quick a{padding:20px;border:1px solid #eceaf3;border-radius:12px;text-decoration:none;color:#51418b;font-size:13px;font-weight:600}
+.quick a:hover{background:#f6f1fc}
+@media(max-width:950px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:750px){
+.topbar{align-items:flex-start;gap:12px;flex-wrap:wrap}.topbar-actions{margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+.sidebar{width:215px;padding:20px 12px}.logo{font-size:21px;margin-bottom:25px}
+.menu a{font-size:12px;text-align:left;padding:12px 11px}
+.main{margin-left:215px;padding:18px}
+.topbar h1{font-size:19px}
+.quick{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+ <div class="logo">Campus<span>Vibe</span></div>
+ <div class="menu">
+  <a href="{{ url_for('admin_dashboard') }}" class="active">▣ Dashboard</a>
+  <a href="{{ url_for('manage_students') }}">♙ Manage Students</a>
+  <a href="{{ url_for('manage_events') }}">▤ Manage Events</a>
+  <a href="{{ url_for('add_event') }}">＋ Add Event</a>
+  <a href="{{ url_for('manage_registrations') }}">▣ Registrations</a>
+  <a href="{{ url_for('reports') }}">▥ Reports</a>
+  <a href="{{ url_for('logout') }}">⇥ Logout</a>
+ </div>
+</aside>
+
+<main class="main">
+
+ <div class="topbar">
+  <h1>Admin Dashboard</h1>
+  <div class="topbar-actions">
+   <div class="admin">⚙️ Administrator Panel</div>
+  </div>
+ </div>
+
+ <section class="hero">
+  <h2>Welcome to CampusVibe Administration! 👋</h2>
+  <p>Manage campus events, students and registrations from one place.</p>
+ </section>
+
+ <section class="stats">
+  <div class="stat">
+   <div class="icon">👨‍🎓</div>
+   <p>Total Students</p>
+   <h3>{{ total_students }}</h3>
+  </div>
+
+  <div class="stat">
+   <div class="icon">🎉</div>
+   <p>Total Events</p>
+   <h3>{{ total_events }}</h3>
+  </div>
+
+  <div class="stat">
+   <div class="icon">📋</div>
+   <p>Total Registrations</p>
+   <h3>{{ total_registrations }}</h3>
+  </div>
+
+  <div class="stat">
+   <div class="icon">🏆</div>
+   <p>Attendance Records</p>
+   <h3>{{ total_attendance }}</h3>
+  </div>
+ </section>
+
+ <section class="section">
+  <h2>⚡ Quick Management</h2>
+  <div class="quick">
+   <a href="{{ url_for('add_event') }}">＋ Create New Event</a>
+   <a href="{{ url_for('manage_events') }}">🎉 Manage Events</a>
+   <a href="{{ url_for('manage_students') }}">👨‍🎓 View Students</a>
+   <a href="{{ url_for('manage_registrations') }}">📋 View Registrations</a>
+   <a href="{{ url_for('reports') }}">📊 View Reports</a>
+  </div>
+ </section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My QR Pass | CampusVibe</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#faf7ff;color:#392653}
+.sidebar{position:fixed;width:245px;height:100vh;background:white;padding:25px 17px;box-shadow:4px 0 25px #60418a12}
+.logo{font-size:23px;font-weight:800;color:#7542bd;margin:0 10px 35px}
+.logo span{color:#ec68a8}
+.menu a{display:block;text-decoration:none;color:#796b8c;padding:13px 14px;border-radius:12px;margin-bottom:7px;font-size:13px;font-weight:600}
+.menu a:hover,.menu a.active{background:#f1e8ff;color:#814ec4}
+.main{margin-left:245px;padding:35px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.topbar h1{font-size:27px;color:#49306c}
+.profile{background:white;padding:11px 17px;border-radius:25px;font-size:13px}
+.hero{background:linear-gradient(120deg,#8351cc,#e66ca9);padding:30px;border-radius:22px;color:white;margin-bottom:28px}
+.hero h2{font-size:24px;margin-bottom:8px}
+.hero p{font-size:13px;opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.pass{background:white;border-radius:22px;padding:23px;box-shadow:0 8px 25px #67428d10}
+.pass-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed #dfd2ed;padding-bottom:15px}
+.pass-head h3{font-size:17px;color:#60408d}
+.badge{background:#e8faef;color:#25985a;padding:6px 12px;border-radius:20px;font-size:10px;font-weight:700}
+.pass-body{text-align:center;padding:22px 10px}
+.qr{width:175px;height:175px;object-fit:contain;padding:9px;border:1px solid #eee4f7;border-radius:15px}
+.pass-body h4{font-size:15px;color:#503574;margin-top:15px}
+.pass-body p{font-size:12px;color:#897b9b;line-height:2;margin-top:8px}
+.download{display:inline-block;background:linear-gradient(120deg,#8651d5,#ed69a8);color:white;text-decoration:none;padding:11px 19px;border-radius:22px;font-size:12px;font-weight:600;margin-top:13px}
+.empty{background:white;border-radius:22px;text-align:center;padding:55px;color:#897b9b}
+.empty h2{color:#67409f;margin-bottom:10px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}
+@media(max-width:750px){
+.sidebar{width:70px;padding:20px 8px}.logo{font-size:0}
+.menu a{font-size:0;text-align:center}.main{margin-left:70px;padding:18px}
+.topbar h1{font-size:20px}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+ <div class="logo">Campus<span>Vibe</span> 🎓</div>
+ <div class="menu">
+  <a href="{{ url_for('student_dashboard') }}">🏠 Dashboard</a>
+  <a href="{{ url_for('events') }}">🎉 Explore Events</a>
+  <a href="{{ url_for('my_registrations') }}">📋 My Registrations</a>
+  <a href="{{ url_for('my_qr_pass') }}" class="active">🎟️ My QR Pass</a>
+  <a href="{{ url_for('my_certificates') }}">🏅 Certificates</a>
+  <a href="{{ url_for('my_wishlist') }}">💜 My Wishlist</a>
+  <a href="{{ url_for('notifications') }}">🔔 Notifications</a>
+  <a href="{{ url_for('my_profile') }}">👤 My Profile</a>
+  <a href="{{ url_for('logout') }}">🚪 Logout</a>
+ </div>
+</aside>
+
+<main class="main">
+
+ <div class="topbar">
+  <h1>My Digital Passes 🎟️</h1>
+  <div class="profile">👋 {{ session.get('name','Student') }}</div>
+ </div>
+
+ <section class="hero">
+  <h2>Your Events. Your Digital Pass. 💜</h2>
+  <p>Show your QR pass at the event entrance for attendance verification.</p>
+ </section>
+
+ {% if registrations %}
+ <div class="grid">
+
+  {% for registration in registrations %}
+  <div class="pass">
+
+   <div class="pass-head">
+    <h3>🎉 {{ registration.title }}</h3>
+    <span class="badge">CONFIRMED</span>
+   </div>
+
+   <div class="pass-body">
+
+    <img class="qr"
+     src="{{ url_for('qr_code', registration_id=registration.id) }}"
+     alt="Event QR Code">
+
+    <h4>{{ registration.title }}</h4>
+
+    <p>
+     📅 {{ registration.event_date or 'Date TBA' }}<br>
+     🕒 {{ registration.event_time or 'Time TBA' }}<br>
+     📍 {{ registration.venue or 'Venue TBA' }}
+    </p>
+
+    <a class="download"
+       href="{{ url_for('qr_code', registration_id=registration.id) }}">
+       Download QR Pass ↓
+    </a>
+
+   </div>
+  </div>
+  {% endfor %}
+
+ </div>
+
+ {% else %}
+ <div class="empty">
+  <div style="font-size:55px">🎟️</div>
+  <h2>No QR Pass Available</h2>
+  <p>Register for an event to receive your digital QR pass.</p>
+  <a href="{{ url_for('events') }}" class="download">Explore Events →</a>
+ </div>
+ {% endif %}
+
+</main>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Profile | CampusVibe</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#faf7ff;color:#392653}
+.sidebar{position:fixed;width:245px;height:100vh;background:white;padding:28px 18px;box-shadow:4px 0 25px #60418a12}
+.logo{font-size:23px;font-weight:800;color:#7542bd;margin:0 10px 35px}
+.logo span{color:#ec68a8}
+.menu a{display:block;text-decoration:none;color:#796b8c;padding:13px 15px;border-radius:12px;margin-bottom:7px;font-size:13px;font-weight:600}
+.menu a:hover,.menu a.active{background:#f1e8ff;color:#814ec4}
+.main{margin-left:245px;padding:35px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}
+.topbar h1{font-size:27px;color:#49306c}
+.profile{background:white;padding:11px 17px;border-radius:25px;font-size:13px}
+.hero{background:linear-gradient(120deg,#8351cc,#e66ca9);padding:35px;border-radius:22px;color:white;text-align:center;margin-bottom:28px}
+.avatar{width:95px;height:95px;background:white;color:#8850c4;border-radius:50%;display:grid;place-items:center;font-size:42px;margin:0 auto 15px}
+.hero h2{font-size:24px}
+.hero p{font-size:13px;margin-top:6px;opacity:.9}
+.profile-card{max-width:750px;background:white;padding:30px;border-radius:22px;box-shadow:0 8px 25px #67428d10}
+.profile-card h2{color:#68409f;margin-bottom:20px}
+.detail{padding:17px 10px;border-bottom:1px solid #f0eaf7;display:flex;justify-content:space-between;gap:15px;font-size:13px}
+.detail:last-child{border:0}
+.label{color:#8b7a9e;font-weight:600}
+.value{color:#513474;font-weight:600;overflow-wrap:anywhere;text-align:right}
+.badge{background:#f0e7ff;color:#8050bd;padding:6px 13px;border-radius:20px;font-size:11px}
+@media(max-width:750px){.sidebar{width:70px;padding:20px 8px}.logo{font-size:0}.menu a{font-size:0;text-align:center}.main{margin-left:70px;padding:18px}.topbar h1{font-size:20px}.detail{flex-direction:column}.value{text-align:left}}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+ <div class="logo">Campus<span>Vibe</span> 🎓</div>
+ <div class="menu">
+  <a href="{{ url_for('student_dashboard') }}">🏠 Dashboard</a>
+  <a href="{{ url_for('events') }}">🎉 Explore Events</a>
+  <a href="{{ url_for('my_registrations') }}">📋 My Registrations</a>
+  <a href="{{ url_for('my_qr_pass') }}">🎟️ My QR Pass</a>
+  <a href="{{ url_for('event_calendar') }}">📅 Event Calendar</a>
+  <a href="{{ url_for('my_wishlist') }}">💜 My Wishlist</a>
+  <a href="{{ url_for('leaderboard') }}">🏆 Leaderboard</a>
+  <a href="{{ url_for('feedback') }}">⭐ Feedback</a>
+  <a href="{{ url_for('my_profile') }}" class="active">👤 My Profile</a>
+  <a href="{{ url_for('logout') }}">🚪 Logout</a>
+ </div>
+</aside>
+
+<main class="main">
+
+ <div class="topbar">
+  <h1>My Profile 👤</h1>
+  <div class="profile">💜 CampusVibe Student</div>
+ </div>
+
+ <section class="hero">
+  <div class="avatar">👤</div>
+  <h2>{{ user.name }}</h2>
+  <p>Welcome to your CampusVibe profile!</p>
+ </section>
+
+ <section class="profile-card">
+  <h2>Account Information</h2>
+
+  <div class="detail">
+   <span class="label">Full Name</span>
+   <span class="value">{{ user.name }}</span>
+  </div>
+
+  <div class="detail">
+   <span class="label">Email Address</span>
+   <span class="value">{{ user.email }}</span>
+  </div>
+
+  <div class="detail">
+   <span class="label">Account Role</span>
+   <span class="value"><span class="badge">{{ user.role|title }}</span></span>
+  </div>
+
+  <div class="detail">
+   <span class="label">Platform</span>
+   <span class="value">CampusVibe 🎓</span>
+  </div>
+
+  <div class="detail">
+   <span class="label">Account Status</span>
+   <span class="value"><span class="badge">Active</span></span>
+  </div>
+
+ </section>
+
+</main>
+</body>
+</html>

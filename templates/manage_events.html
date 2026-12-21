@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Events | CampusVibe Admin</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#f4f5fa;color:#29334a}
+.sidebar{position:fixed;width:250px;height:100vh;background:#20243b;padding:27px 17px;color:white}
+.logo{font-size:23px;font-weight:800;margin:0 10px 35px;color:white}
+.logo span{color:#df86cf}
+.menu a{display:block;color:#c6c8d8;text-decoration:none;padding:13px 14px;border-radius:10px;margin-bottom:7px;font-size:13px;font-weight:500}
+.menu a:hover,.menu a.active{background:#39334f;color:white}
+.main{margin-left:250px;padding:35px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.topbar h1{font-size:26px;color:#29334a}
+.admin{background:white;padding:11px 17px;border-radius:10px;font-size:12px}
+.hero{background:linear-gradient(120deg,#51418b,#a45e9c);padding:27px;border-radius:15px;color:white;margin-bottom:25px}
+.hero h2{font-size:22px;margin-bottom:7px}
+.hero p{font-size:13px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:17px;margin-bottom:25px}
+.stat{background:white;padding:21px;border-radius:13px;box-shadow:0 5px 20px #29334a0b}
+.stat span{font-size:12px;color:#858ba0}
+.stat h3{font-size:27px;color:#51418b;margin-top:8px}
+.table-card{background:white;border-radius:15px;padding:24px;box-shadow:0 5px 20px #29334a0b}
+.table-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;gap:12px}
+.table-head h2{font-size:18px;color:#3e4260}
+.search{padding:10px 13px;border:1px solid #e2e4ed;border-radius:8px;font-family:inherit;outline:none;font-size:12px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:15px 12px;border-bottom:1px solid #edf0f5;font-size:12px}
+th{color:#858ba0;background:#fafbfe;font-weight:600}
+td{color:#535c73}
+.category{background:#f0eafa;color:#7954a6;padding:6px 10px;border-radius:15px;font-size:10px}
+.delete{border:0;background:#fff0f0;color:#d34d5c;padding:8px 12px;border-radius:7px;cursor:pointer;font-family:inherit;font-size:11px;font-weight:600}
+.add{background:#7654a7;color:white;text-decoration:none;padding:10px 15px;border-radius:8px;font-size:12px;font-weight:600}
+.empty{text-align:center;padding:40px;color:#858ba0}
+@media(max-width:900px){.table-card{overflow-x:auto}table{min-width:750px}}
+@media(max-width:750px){
+.sidebar{width:70px;padding:20px 8px}.logo{font-size:0}
+.menu a{font-size:0;text-align:center}.main{margin-left:70px;padding:18px}
+.topbar h1{font-size:19px}.stats{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+ <div class="logo">Campus<span>Vibe</span></div>
+ <div class="menu">
+  <a href="{{ url_for('admin_dashboard') }}">▣ Dashboard</a>
+  <a href="{{ url_for('manage_students') }}">♙ Manage Students</a>
+  <a href="{{ url_for('manage_events') }}" class="active">▤ Manage Events</a>
+  <a href="{{ url_for('add_event') }}">＋ Add Event</a>
+  <a href="{{ url_for('manage_registrations') }}">▣ Registrations</a>
+  <a href="{{ url_for('reports') }}">▥ Reports</a>
+  <a href="{{ url_for('logout') }}">⇥ Logout</a>
+ </div>
+</aside>
+
+<main class="main">
+
+ <div class="topbar">
+  <h1>Manage Events</h1>
+  <div class="admin">⚙️ Administrator Panel</div>
+ </div>
+
+ <section class="hero">
+  <h2>Campus Event Management</h2>
+  <p>View, organize and manage all published campus events.</p>
+ </section>
+
+ <section class="stats">
+  <div class="stat">
+   <span>Total Events</span>
+   <h3>{{ events|length }}</h3>
+  </div>
+  <div class="stat">
+   <span>Event Categories</span>
+   <h3>{{ events|map(attribute='category')|unique|list|length }}</h3>
+  </div>
+  <div class="stat">
+   <span>Platform</span>
+   <h3 style="font-size:19px">CampusVibe</h3>
+  </div>
+ </section>
+
+ <section class="table-card">
+
+  <div class="table-head">
+   <h2>All Campus Events</h2>
+   <a href="{{ url_for('add_event') }}" class="add">＋ Add New Event</a>
+  </div>
+
+  <div style="margin-bottom:18px">
+   <input type="search" class="search" id="eventSearch" placeholder="Search events...">
+  </div>
+
+  {% if events %}
+  <table id="eventsTable">
+
+   <thead>
+    <tr>
+     <th>#</th>
+     <th>Event Name</th>
+     <th>Category</th>
+     <th>Date</th>
+     <th>Venue</th>
+     <th>Organizer</th>
+     <th>Seats</th>
+     <th>Action</th>
+    </tr>
+   </thead>
+
+   <tbody>
+    {% for event in events %}
+    <tr>
+     <td>{{ loop.index }}</td>
+
+     <td><strong>{{ event.title }}</strong></td>
+
+     <td>
+      <span class="category">{{ event.category or 'Other' }}</span>
+     </td>
+
+     <td>{{ event.event_date or 'TBA' }}</td>
+
+     <td>{{ event.venue or 'TBA' }}</td>
+
+     <td>{{ event.organizer_name or 'Admin' }}</td>
+
+     <td>{{ event.seats or 'Unlimited' }}</td>
+
+     <td>
+      <form method="POST"
+            action="{{ url_for('delete_event', event_id=event.id) }}"
+            onsubmit="return confirm('Are you sure you want to delete this event? All associated registrations and attendance records will also be deleted.');">
+
+       <button class="delete" type="submit">Delete</button>
+      </form>
+     </td>
+    </tr>
+    {% endfor %}
+   </tbody>
+
+  </table>
+
+  {% else %}
+  <div class="empty">
+   <div style="font-size:45px">📅</div>
+   <h3>No Events Found</h3>
+   <p>Create your first campus event to get started.</p>
+  </div>
+  {% endif %}
+
+ </section>
+
+</main>
+
+<script>
+const search=document.getElementById("eventSearch");
+const rows=document.querySelectorAll("#eventsTable tbody tr");
+
+search.addEventListener("input",function(){
+ const value=this.value.toLowerCase();
+
+ rows.forEach(row=>{
+  row.style.display=row.innerText.toLowerCase().includes(value)?"":"none";
+ });
+});
+</script>
+
+</body>
+</html>

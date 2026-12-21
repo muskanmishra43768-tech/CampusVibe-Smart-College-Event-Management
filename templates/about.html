@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | CampusVibe</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#fbf8ff;color:#30234b}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 8%;background:white;box-shadow:0 4px 20px #5c3b8a12;position:sticky;top:0;z-index:10}
+.logo{font-size:25px;font-weight:800;color:#7542bd}
+.logo span{color:#ed65a7}
+nav a{text-decoration:none;color:#55466c;margin-left:23px;font-size:14px;font-weight:600}
+.btn{background:linear-gradient(120deg,#8651d5,#ed69a8);color:white!important;padding:11px 20px;border-radius:25px}
+.hero{text-align:center;padding:90px 20px;background:linear-gradient(130deg,#eee4ff,#ffe5f1)}
+.hero small{color:#8955c8;font-weight:700;letter-spacing:2px}
+.hero h1{font-size:46px;margin:15px 0;color:#38245e}
+.hero p{max-width:680px;margin:auto;color:#6c5b80;line-height:1.8}
+.container{max-width:1100px;margin:auto;padding:65px 20px}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:32px;color:#452d70}
+.section-title p{color:#897b9c;margin-top:8px}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.story-box{background:white;padding:32px;border-radius:25px;box-shadow:0 10px 35px #6e4a9510}
+.story-box h2{color:#7542bd;margin-bottom:15px}
+.story-box p{color:#756783;line-height:1.9;font-size:14px}
+.illustration{min-height:290px;border-radius:25px;background:linear-gradient(140deg,#d9c5ff,#ffcde3);display:grid;place-items:center;font-size:100px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:white;padding:28px;border-radius:22px;text-align:center;box-shadow:0 8px 25px #68448a12}
+.card .icon{font-size:42px}
+.card h3{margin:13px 0;color:#6840a5}
+.card p{font-size:13px;color:#82748f;line-height:1.7}
+.cta{text-align:center;background:linear-gradient(120deg,#8150ca,#e66aa8);color:white;padding:55px 20px;border-radius:28px}
+.cta h2{font-size:30px;margin-bottom:12px}
+.cta p{margin-bottom:25px}
+.cta a{display:inline-block;background:white;color:#7542bd;padding:12px 25px;border-radius:25px;text-decoration:none;font-weight:700}
+footer{text-align:center;padding:25px;color:#88799a;font-size:13px}
+@media(max-width:750px){nav{padding:16px 5%;flex-wrap:wrap;gap:12px}nav a{margin:5px;font-size:12px}.hero h1{font-size:34px}.story,.cards{grid-template-columns:1fr}.container{padding:45px 18px}}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="logo">Campus<span>Vibe</span> 🎓</div>
+ <div>
+  <a href="{{ url_for('home') }}">Home</a>
+  <a href="{{ url_for('events') }}">Events</a>
+  <a href="{{ url_for('about') }}">About</a>
+  <a href="{{ url_for('faq') }}">FAQ</a>
+  <a href="{{ url_for('contact') }}">Contact</a>
+ </div>
+</nav>
+
+<section class="hero">
+ <small>GET TO KNOW US</small>
+ <h1>About CampusVibe 💜</h1>
+ <p>Making college life more exciting by bringing students, creativity and unforgettable campus events together.</p>
+</section>
+
+<section class="container">
+ <div class="story">
+  <div class="story-box">
+   <h2>Our Story ✨</h2>
+   <p>CampusVibe is a Smart College Event Management platform designed to make campus events easier to discover, manage and experience.</p>
+   <br>
+   <p>From technical competitions and workshops to cultural festivals, CampusVibe helps students stay connected with exciting opportunities happening around their campus.</p>
+  </div>
+  <div class="illustration">🎓🎉</div>
+ </div>
+</section>
+
+<section class="container">
+ <div class="section-title">
+  <h2>Our Mission & Vision</h2>
+  <p>What inspires everything we build.</p>
+ </div>
+ <div class="cards">
+  <div class="card">
+   <div class="icon">🎯</div>
+   <h3>Our Mission</h3>
+   <p>To simplify event discovery and registration for every college student.</p>
+  </div>
+  <div class="card">
+   <div class="icon">🚀</div>
+   <h3>Our Vision</h3>
+   <p>To create a connected campus community where every student gets an opportunity to participate and grow.</p>
+  </div>
+  <div class="card">
+   <div class="icon">💡</div>
+   <h3>Our Values</h3>
+   <p>Creativity, innovation, collaboration and meaningful student experiences.</p>
+  </div>
+ </div>
+</section>
+
+<section class="container">
+ <div class="section-title">
+  <h2>What Makes Us Special?</h2>
+  <p>Everything students need in one place.</p>
+ </div>
+ <div class="cards">
+  <div class="card"><div class="icon">🔍</div><h3>Discover Events</h3><p>Explore exciting campus activities and opportunities.</p></div>
+  <div class="card"><div class="icon">📲</div><h3>Easy Registration</h3><p>Register for events through a simple online process.</p></div>
+  <div class="card"><div class="icon">🎟️</div><h3>Digital QR Pass</h3><p>Get a digital QR pass for event entry.</p></div>
+ </div>
+</section>
+
+<section class="container">
+ <div class="cta">
+  <h2>Ready to Explore Campus Life?</h2>
+  <p>Discover events, participate and create unforgettable memories.</p>
+  <a href="{{ url_for('events') }}">Explore Events →</a>
+ </div>
+</section>
+
+<footer>© 2026 CampusVibe. Made for students, powered by innovation. 💜</footer>
+</body>
+</html>

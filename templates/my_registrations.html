@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Registrations | CampusVibe</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/student-pages.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        .page-content { padding: 30px; }
+        .page-heading { margin-bottom: 25px; }
+        .page-heading h1 { color: #49245f; font-size: 28px; }
+        .page-heading p { color: #8b7898; margin-top: 7px; }
+
+        .registration-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+            gap: 22px;
+        }
+
+        .registration-card {
+            background: white;
+            border-radius: 22px;
+            padding: 23px;
+            box-shadow: 0 8px 25px rgba(112,65,145,.09);
+            border: 1px solid #f1e4fa;
+            transition: .3s;
+        }
+
+        .registration-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 14px 30px rgba(112,65,145,.15);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .event-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
+            background: #f4e8ff;
+            color: #9b55c9;
+            display: grid;
+            place-items: center;
+            font-size: 21px;
+        }
+
+        .status {
+            padding: 7px 13px;
+            border-radius: 20px;
+            background: #e5faef;
+            color: #18844e;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .registration-card h3 {
+            color: #49245f;
+            margin-bottom: 15px;
+            font-size: 19px;
+        }
+
+        .event-info {
+            display: grid;
+            gap: 12px;
+            color: #76677f;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .event-info i {
+            width: 22px;
+            color: #a45acb;
+        }
+
+        .card-footer {
+            border-top: 1px solid #f1e8f6;
+            padding-top: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cancel-btn {
+            border: none;
+            background: #fff0f2;
+            color: #d94c70;
+            padding: 10px 15px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .cancel-btn:hover { background: #ffe0e6; }
+
+        .empty-state {
+            background: white;
+            border-radius: 22px;
+            text-align: center;
+            padding: 55px 20px;
+            color: #8b7898;
+        }
+
+        .empty-state i {
+            font-size: 55px;
+            color: #c18be0;
+            margin-bottom: 18px;
+        }
+
+        .browse-btn {
+            display: inline-block;
+            margin-top: 18px;
+            background: linear-gradient(135deg,#a855d4,#e17db4);
+            color: white;
+            padding: 12px 22px;
+            border-radius: 12px;
+            text-decoration: none;
+        }
+
+        @media(max-width:600px) {
+            .page-content { padding: 18px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page-content">
+
+    <div class="page-heading">
+        <h1><i class="fa-solid fa-ticket"></i> My Registrations</h1>
+        <p>All your registered events, in one place! ✨</p>
+    </div>
+
+    {% if registrations %}
+
+    <div class="registration-grid">
+
+        {% for item in registrations %}
+
+        <div class="registration-card">
+
+            <div class="card-top">
+                <div class="event-icon">
+                    <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <span class="status">
+                    {{ item.status|default('confirmed')|title }}
+                </span>
+            </div>
+
+            <h3>{{ item.title }}</h3>
+
+            <div class="event-info">
+
+                <div>
+                    <i class="fa-regular fa-calendar"></i>
+                    {{ item.event_date or 'Date not announced' }}
+                </div>
+
+                <div>
+                    <i class="fa-regular fa-clock"></i>
+                    {{ item.event_time or 'Time not announced' }}
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-location-dot"></i>
+                    {{ item.venue or 'Venue not announced' }}
+                </div>
+
+                <div>
+                    <i class="fa-solid fa-hashtag"></i>
+                    Registration ID: #{{ item.id }}
+                </div>
+
+            </div>
+
+            <div class="card-footer">
+
+                <a href="{{ url_for('my_qr_pass') }}"
+                   class="browse-btn">
+                    <i class="fa-solid fa-qrcode"></i> View QR Pass
+                </a>
+
+                <form method="POST"
+                      action="{{ url_for('cancel_registration', registration_id=item.id) }}"
+                      onsubmit="return confirm('Are you sure you want to cancel this registration?');">
+
+                    <button type="submit" class="cancel-btn">
+                        <i class="fa-solid fa-xmark"></i> Cancel
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        <i class="fa-solid fa-ticket-simple"></i>
+        <h2>No Registrations Yet!</h2>
+        <p>You haven't registered for any event. Explore exciting events now.</p>
+
+        <a href="{{ url_for('events') }}" class="browse-btn">
+            <i class="fa-solid fa-compass"></i> Explore Events
+        </a>
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

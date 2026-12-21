@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage Registrations | CampusVibe</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#f4f5fa;color:#29334a}
+.sidebar{position:fixed;width:250px;height:100vh;background:#20243b;padding:27px 17px;color:white}
+.logo{font-size:23px;font-weight:800;margin:0 10px 35px}.logo span{color:#df86cf}
+.menu a{display:block;color:#c6c8d8;text-decoration:none;padding:13px 14px;border-radius:10px;margin-bottom:7px;font-size:13px}
+.menu a:hover,.menu a.active{background:#39334f;color:white}
+.main{margin-left:250px;padding:35px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.topbar h1{font-size:26px}.admin{background:white;padding:11px 17px;border-radius:10px;font-size:12px}
+.hero{background:linear-gradient(120deg,#51418b,#a45e9c);padding:27px;border-radius:15px;color:white;margin-bottom:25px}
+.hero h2{font-size:22px;margin-bottom:7px}.hero p{font-size:13px}
+.card{background:white;padding:24px;border-radius:15px;box-shadow:0 5px 20px #29334a0b}
+.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.heading h2{font-size:18px}
+input{padding:11px 14px;border:1px solid #e2e4ed;border-radius:8px;font-family:inherit;outline:none}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:15px 12px;border-bottom:1px solid #edf0f5;font-size:12px}
+th{color:#858ba0;background:#fafbfe}
+td{color:#535c73}
+.status{background:#e8f7ee;color:#25844e;padding:6px 10px;border-radius:15px;font-size:10px}
+.empty{text-align:center;padding:40px;color:#858ba0}
+@media(max-width:900px){.card{overflow-x:auto}table{min-width:700px}}
+@media(max-width:750px){
+.sidebar{width:70px;padding:20px 8px}.logo{font-size:0}
+.menu a{font-size:0;text-align:center}.main{margin-left:70px;padding:18px}
+.topbar h1{font-size:19px}.heading{align-items:flex-start;flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<aside class="sidebar">
+ <div class="logo">Campus<span>Vibe</span></div>
+ <div class="menu">
+  <a href="{{ url_for('admin_dashboard') }}">▣ Dashboard</a>
+  <a href="{{ url_for('manage_students') }}">♙ Manage Students</a>
+  <a href="{{ url_for('manage_events') }}">▤ Manage Events</a>
+  <a href="{{ url_for('add_event') }}">＋ Add Event</a>
+  <a href="{{ url_for('manage_registrations') }}" class="active">▣ Registrations</a>
+  <a href="{{ url_for('reports') }}">▥ Reports</a>
+  <a href="{{ url_for('logout') }}">⇥ Logout</a>
+ </div>
+</aside>
+
+<main class="main">
+
+ <div class="topbar">
+  <h1>Manage Registrations</h1>
+  <div class="admin">⚙️ Administrator Panel</div>
+ </div>
+
+ <section class="hero">
+  <h2>Event Registration Records 📋</h2>
+  <p>Monitor registrations and student participation across campus events.</p>
+ </section>
+
+ <section class="card">
+  <div class="heading">
+   <h2>All Event Registrations</h2>
+   <input type="search" id="search" placeholder="Search records...">
+  </div>
+
+  {% if registrations %}
+  <table id="registrationTable">
+   <thead>
+    <tr>
+     <th>#</th>
+     <th>Student</th>
+     <th>Event</th>
+     <th>Registration Date</th>
+     <th>Status</th>
+    </tr>
+   </thead>
+   <tbody>
+    {% for registration in registrations %}
+    <tr>
+     <td>{{ loop.index }}</td>
+     <td>{{ registration.student_name }}</td>
+     <td><strong>{{ registration.event_title }}</strong></td>
+     <td>{{ registration.registered_at or 'N/A' }}</td>
+     <td><span class="status">{{ registration.status or 'Registered' }}</span></td>
+    </tr>
+    {% endfor %}
+   </tbody>
+  </table>
+  {% else %}
+  <div class="empty">
+   <div style="font-size:45px">📋</div>
+   <h3>No Registrations Found</h3>
+   <p>Event registration records will appear here.</p>
+  </div>
+  {% endif %}
+ </section>
+
+</main>
+
+<script>
+document.getElementById("search").addEventListener("input",function(){
+ const value=this.value.toLowerCase();
+ document.querySelectorAll("#registrationTable tbody tr").forEach(row=>{
+  row.style.display=row.innerText.toLowerCase().includes(value)?"":"none";
+ });
+});
+</script>
+</body>
+</html>

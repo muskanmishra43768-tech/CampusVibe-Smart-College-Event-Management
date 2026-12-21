@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | CampusVibe</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/student-pages.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        .page-content { padding: 30px; }
+
+        /* Dashboard top navigation */
+        .dashboard-nav {
+            display:flex; align-items:center; justify-content:space-between; gap:14px;
+            flex-wrap:wrap; margin:0 0 22px; padding:12px 15px;
+            background:rgba(255,255,255,.92); border:1px solid #f0e3f7;
+            border-radius:18px; box-shadow:0 8px 24px rgba(112,65,145,.08);
+            position:relative; z-index:2;
+        }
+        .dashboard-nav .nav-brand { color:#70418c; font-weight:800; letter-spacing:.2px;
+            display:flex; align-items:center; gap:9px; }
+        .dashboard-nav .nav-actions { display:flex; align-items:center; gap:9px; flex-wrap:wrap; }
+        .dashboard-nav a, .dashboard-nav button {
+            display:inline-flex; align-items:center; justify-content:center; gap:8px;
+            min-height:40px; padding:9px 14px; border-radius:12px;
+            border:1px solid #eadcf3; background:#fff; color:#70418c;
+            text-decoration:none; font-size:13px; font-weight:700; cursor:pointer;
+            transition:transform .2s, box-shadow .2s, background .2s;
+        }
+        .dashboard-nav a:hover, .dashboard-nav button:hover {
+            transform:translateY(-2px); background:#fbf5ff;
+            box-shadow:0 6px 15px rgba(112,65,145,.12);
+        }
+        .dashboard-nav .nav-home { background:linear-gradient(110deg,#9854c1,#d477b2);
+            border-color:transparent; color:#fff; }
+        .dashboard-nav .nav-logout { color:#c04f82; background:#fff5f9; }
+        @media(max-width:600px) {
+            .dashboard-nav { align-items:flex-start; }
+            .dashboard-nav .nav-actions { width:100%; }
+            .dashboard-nav .nav-actions a, .dashboard-nav .nav-actions button { flex:1 1 auto; }
+        }
+
+
+        .welcome-banner {
+            background: linear-gradient(120deg,#9b5acb,#d47ab8,#ed9fbd);
+            padding: 35px;
+            border-radius: 25px;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 28px;
+        }
+
+        .welcome-banner::after {
+            content: "✦";
+            position: absolute;
+            font-size: 170px;
+            right: 35px;
+            top: -35px;
+            opacity: .16;
+        }
+
+        .welcome-banner h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .welcome-banner p {
+            opacity: .9;
+            font-size: 15px;
+        }
+
+        .welcome-banner .explore-btn {
+            display: inline-block;
+            margin-top: 20px;
+            background: white;
+            color: #9853bf;
+            text-decoration: none;
+            padding: 11px 20px;
+            border-radius: 12px;
+            font-weight: 700;
+        }
+
+        .section-heading {
+            color: #49245f;
+            font-size: 21px;
+            margin: 28px 0 18px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+            gap: 18px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 21px;
+            padding: 23px;
+            border: 1px solid #f1e4fa;
+            box-shadow: 0 8px 22px rgba(112,65,145,.08);
+            transition: .3s;
+        }
+
+        .stat-card:hover { transform: translateY(-5px); }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border-radius: 15px;
+            font-size: 21px;
+            margin-bottom: 17px;
+        }
+
+        .purple { background: #f0e4ff; color: #9551c2; }
+        .pink { background: #ffe7f1; color: #dc6c9e; }
+        .blue { background: #e5edff; color: #6487d5; }
+
+        .stat-card h2 {
+            color: #49245f;
+            font-size: 28px;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            color: #93829d;
+            font-size: 14px;
+        }
+
+        .quick-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(190px,1fr));
+            gap: 17px;
+        }
+
+        .quick-link {
+            background: white;
+            border: 1px solid #f1e4fa;
+            padding: 20px;
+            border-radius: 18px;
+            color: #70418c;
+            text-decoration: none;
+            box-shadow: 0 7px 20px rgba(112,65,145,.07);
+            transition: .3s;
+        }
+
+        .quick-link:hover {
+            transform: translateY(-4px);
+            background: #fcf7ff;
+        }
+
+        .quick-link i {
+            font-size: 23px;
+            color: #ae62cf;
+            margin-bottom: 12px;
+        }
+
+        .quick-link h3 {
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .quick-link p {
+            color: #9a8aa2;
+            font-size: 12px;
+        }
+
+        .upcoming-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+            gap: 18px;
+        }
+
+        .upcoming-card {
+            background: white;
+            border: 1px solid #f1e4fa;
+            padding: 20px;
+            border-radius: 19px;
+            box-shadow: 0 7px 20px rgba(112,65,145,.07);
+        }
+
+        .upcoming-card h3 {
+            color: #49245f;
+            margin-bottom: 13px;
+        }
+
+        .upcoming-card p {
+            color: #887791;
+            font-size: 13px;
+            margin: 9px 0;
+        }
+
+        .upcoming-card i {
+            color: #ad61ce;
+            width: 20px;
+        }
+
+        .event-link {
+            display: inline-block;
+            margin-top: 12px;
+            background: #f3e6ff;
+            color: #9250b9;
+            padding: 9px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .empty-upcoming {
+            background: white;
+            padding: 25px;
+            border-radius: 18px;
+            color: #8b7898;
+        }
+
+        @media(max-width:600px) {
+            .page-content { padding: 18px; }
+            .welcome-banner { padding: 25px; }
+            .welcome-banner h1 { font-size: 23px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page-content">
+
+    <nav class="dashboard-nav" aria-label="Student navigation">
+        <div class="nav-brand"><i class="fa-solid fa-graduation-cap"></i> CampusVibe</div>
+        <div class="nav-actions">
+            <button type="button" onclick="if (history.length > 1) { history.back(); } else { window.location.href='/' ; }">
+                <i class="fa-solid fa-arrow-left"></i> Back
+            </button>
+            <a class="nav-home" href="{{ url_for('home') }}"><i class="fa-solid fa-house"></i> Home</a>
+            <a href="{{ url_for('my_profile') }}"><i class="fa-solid fa-user"></i> My Profile</a>
+            <a class="nav-logout" href="{{ url_for('logout') }}"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+        </div>
+    </nav>
+
+
+    <section class="welcome-banner">
+
+        <h1>Hey, {{ session.get('name', 'Student') }}! 👋</h1>
+
+        <p>
+            Welcome back to CampusVibe. Discover events, connect with people
+            and create unforgettable college memories!
+        </p>
+
+        <a href="{{ url_for('events') }}" class="explore-btn">
+            <i class="fa-solid fa-compass"></i> Explore Events
+        </a>
+
+    </section>
+
+
+    <h2 class="section-heading">
+        <i class="fa-solid fa-chart-simple"></i> Your Activity
+    </h2>
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-icon purple">
+                <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <h2>{{ total_events }}</h2>
+            <p>Registered Events</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon pink">
+                <i class="fa-solid fa-qrcode"></i>
+            </div>
+            <h2>{{ total_qr_passes }}</h2>
+            <p>Available QR Passes</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon blue">
+                <i class="fa-solid fa-award"></i>
+            </div>
+            <h2>{{ total_certificates }}</h2>
+            <p>Earned Certificates</p>
+        </div>
+
+    </div>
+
+
+    <h2 class="section-heading">
+        <i class="fa-solid fa-wand-magic-sparkles"></i> Quick Access
+    </h2>
+
+    <div class="quick-links">
+
+        <a href="{{ url_for('my_registrations') }}" class="quick-link">
+            <i class="fa-solid fa-ticket"></i>
+            <h3>My Registrations</h3>
+            <p>Check your registered events</p>
+        </a>
+
+        <a href="{{ url_for('my_wishlist') }}" class="quick-link">
+            <i class="fa-solid fa-heart"></i>
+            <h3>My Wishlist</h3>
+            <p>Explore your saved events</p>
+        </a>
+
+        <a href="{{ url_for('my_qr_pass') }}" class="quick-link">
+            <i class="fa-solid fa-qrcode"></i>
+            <h3>My QR Passes</h3>
+            <p>Access your digital event passes</p>
+        </a>
+
+        <a href="{{ url_for('my_certificates') }}" class="quick-link">
+            <i class="fa-solid fa-certificate"></i>
+            <h3>My Certificates</h3>
+            <p>View your achievements</p>
+        </a>
+
+        <a href="{{ url_for('notifications') }}" class="quick-link">
+            <i class="fa-solid fa-bell"></i>
+            <h3>Notifications</h3>
+            <p>Check your latest updates</p>
+        </a>
+
+        <a href="{{ url_for('my_profile') }}" class="quick-link">
+            <i class="fa-solid fa-user"></i>
+            <h3>My Profile</h3>
+            <p>Manage your account</p>
+        </a>
+
+    </div>
+
+
+    <h2 class="section-heading">
+        <i class="fa-solid fa-calendar-days"></i> Upcoming Events
+    </h2>
+
+    {% if upcoming_events %}
+
+    <div class="upcoming-grid">
+
+        {% for event in upcoming_events %}
+
+        <div class="upcoming-card">
+
+            <h3>{{ event.title }}</h3>
+
+            <p>
+                <i class="fa-regular fa-calendar"></i>
+                {{ event.event_date or 'Date not announced' }}
+            </p>
+
+            <p>
+                <i class="fa-regular fa-clock"></i>
+                {{ event.event_time or 'Time not announced' }}
+            </p>
+
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                {{ event.venue or 'Venue not announced' }}
+            </p>
+
+            <a href="{{ url_for('event_details', event_id=event.id) }}"
+               class="event-link">
+                View Event <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-upcoming">
+        <i class="fa-regular fa-calendar"></i>
+        No upcoming events available right now. Check back soon!
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

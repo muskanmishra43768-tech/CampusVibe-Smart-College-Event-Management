@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Explore Events | CampusVibe</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#fbf8ff;color:#34234f}
+nav{background:white;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 3px 20px #5c3b8a12}
+.logo{font-size:25px;font-weight:800;color:#7542bd}
+.logo span{color:#ed65a7}
+nav a{color:#57476e;text-decoration:none;margin-left:20px;font-size:14px;font-weight:600}
+.hero{text-align:center;padding:65px 20px;background:linear-gradient(130deg,#eee4ff,#ffe5f1)}
+.hero h1{font-size:42px;color:#452d70}
+.hero p{color:#77678c;margin-top:10px}
+.container{max-width:1150px;margin:auto;padding:45px 20px}
+.filters{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:35px}
+.filters input,.filters select{padding:14px 18px;border:1px solid #e4d8f4;border-radius:14px;font-family:inherit;outline:none;background:white}
+.filters input{width:min(350px,100%)}
+.filters select{min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.event-card{background:white;border-radius:22px;overflow:hidden;box-shadow:0 8px 30px #67428d12;transition:.25s}
+.event-card:hover{transform:translateY(-6px)}
+.cover{height:150px;background:linear-gradient(130deg,#d8c2ff,#ffcde4);display:grid;place-items:center;font-size:55px}
+.content{padding:22px}
+.tag{display:inline-block;background:#f0e7ff;color:#8050bd;padding:6px 12px;border-radius:20px;font-size:11px;font-weight:700}
+.content h3{margin:13px 0 9px;color:#49306e;font-size:19px}
+.details{font-size:12px;color:#84758f;line-height:2}
+.description{font-size:13px;color:#786a87;line-height:1.6;margin:12px 0}
+.btn{display:inline-block;text-decoration:none;background:linear-gradient(120deg,#8651d5,#ed69a8);color:white;padding:10px 17px;border-radius:20px;font-size:12px;font-weight:600;margin-top:8px}
+.empty{text-align:center;padding:55px;background:white;border-radius:20px;color:#806f92}
+footer{text-align:center;padding:25px;color:#88799a;font-size:13px}
+@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){nav{flex-wrap:wrap;gap:10px}nav a{margin:5px}.hero h1{font-size:32px}.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="logo">Campus<span>Vibe</span> 🎓</div>
+ <div>
+  <a href="{{ url_for('home') }}">Home</a>
+  <a href="{{ url_for('events') }}">Events</a>
+  <a href="{{ url_for('about') }}">About</a>
+  <a href="{{ url_for('faq') }}">FAQ</a>
+  <a href="{{ url_for('contact') }}">Contact</a>
+ </div>
+</nav>
+
+<section class="hero">
+ <h1>Explore Amazing Events 🎉</h1>
+ <p>Discover workshops, competitions, festivals and more.</p>
+</section>
+
+<main class="container">
+
+ <div class="filters">
+  <input type="search" id="searchInput" placeholder="🔍 Search events...">
+  <select id="categoryFilter">
+   <option value="">All Categories</option>
+   {% for event in events %}
+    {% if event.category %}
+     <option value="{{ event.category|lower }}">{{ event.category }}</option>
+    {% endif %}
+   {% endfor %}
+  </select>
+ </div>
+
+ {% if events %}
+ <div class="grid" id="eventGrid">
+  {% for event in events %}
+  <article class="event-card"
+    data-title="{{ event.title|lower }}"
+    data-category="{{ (event.category or '')|lower }}">
+
+   <div class="cover">🎊</div>
+
+   <div class="content">
+    <span class="tag">{{ event.category or 'Campus Event' }}</span>
+    <h3>{{ event.title }}</h3>
+
+    <div class="details">
+     📅 {{ event.event_date or 'Date to be announced' }}<br>
+     🕒 {{ event.event_time or 'Time to be announced' }}<br>
+     📍 {{ event.venue or 'Venue to be announced' }}<br>
+     👤 {{ event.organizer_name or 'Campus Organizer' }}
+    </div>
+
+    <p class="description">
+     {{ (event.description or 'Join this exciting campus event and be part of the experience.')|truncate(105) }}
+    </p>
+
+    <a class="btn" href="{{ url_for('event_details', event_id=event.id) }}">View Details →</a>
+   </div>
+  </article>
+  {% endfor %}
+ </div>
+
+ <div class="empty" id="noResults" style="display:none">
+  <h2>😕 No matching events found</h2>
+  <p>Try another search or category.</p>
+ </div>
+
+ {% else %}
+ <div class="empty">
+  <h2>🎈 No Events Available Yet</h2>
+  <p>Exciting campus events will appear here soon!</p>
+ </div>
+ {% endif %}
+
+</main>
+
+<footer>© 2026 CampusVibe. Discover • Participate • Celebrate 💜</footer>
+
+<script>
+const searchInput=document.getElementById("searchInput");
+const categoryFilter=document.getElementById("categoryFilter");
+const cards=document.querySelectorAll(".event-card");
+const noResults=document.getElementById("noResults");
+
+function filterEvents(){
+ const query=searchInput.value.toLowerCase().trim();
+ const category=categoryFilter.value.toLowerCase();
+ let visible=0;
+
+ cards.forEach(card=>{
+  const title=card.dataset.title;
+  const cardCategory=card.dataset.category;
+  const match=title.includes(query)&&(!category||cardCategory===category);
+  card.style.display=match?"block":"none";
+  if(match)visible++;
+ });
+
+ if(noResults) noResults.style.display=visible===0?"block":"none";
+}
+searchInput.addEventListener("input",filterEvents);
+categoryFilter.addEventListener("change",filterEvents);
+</script>
+
+</body>
+</html>

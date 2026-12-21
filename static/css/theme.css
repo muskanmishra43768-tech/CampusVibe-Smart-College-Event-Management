@@ -1,0 +1,41 @@
+/* CampusVibe Unified Theme — shared across every page */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+:root{--cv-primary:#6d5cf0;--cv-primary-dark:#5141c9;--cv-accent:#ff795d;--cv-peach:#fff0e9;--cv-lilac:#eeeaff;--cv-bg:#f7f7fc;--cv-card:#fff;--cv-ink:#25233d;--cv-muted:#77758b;--cv-border:#e9e7f2;--cv-shadow:0 10px 28px rgba(39,32,89,.07)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{font-family:'Poppins','Segoe UI',sans-serif!important;background:var(--cv-bg)!important;color:var(--cv-ink)!important}
+a{transition:all .2s ease}button,input,select,textarea{font:inherit}
+/* Consistent public navigation */
+header:not(.dashboard-topbar){background:rgba(255,255,255,.97)!important;border-bottom:1px solid var(--cv-border)!important;box-shadow:0 4px 18px rgba(39,32,89,.05)!important}
+.logo,.logo span{color:var(--cv-primary)!important}.logo span{color:var(--cv-accent)!important}nav a:hover{color:var(--cv-primary)!important}
+/* Consistent page backgrounds and headings */
+.hero,.about-hero,.feature-hero,.page-hero,.event-hero{background:linear-gradient(120deg,var(--cv-lilac),var(--cv-peach))!important}
+h1,h2,h3,h4{color:var(--cv-ink)}
+/* Cards, panels and content blocks */
+.feature-card,.card,.event-card,.mission-card,.content-card,.stat-card,.form-container,.table-container,.story-card,.auth-card{background:var(--cv-card)!important;border:1px solid var(--cv-border)!important;border-radius:18px!important;box-shadow:var(--cv-shadow)!important}
+.feature-wrap{max-width:1120px!important;margin:34px auto!important;padding:0 22px!important;position:relative}
+.feature-hero{border:1px solid rgba(109,92,240,.08)!important;border-radius:22px!important;box-shadow:var(--cv-shadow)!important;padding:30px!important}
+.feature-hero h1{font-weight:800!important;color:var(--cv-ink)!important}.feature-hero p,.muted{color:var(--cv-muted)!important;line-height:1.75}
+.feature-grid{gap:20px!important}.feature-card{padding:23px!important;transition:transform .22s ease,box-shadow .22s ease!important}.feature-card:hover,.event-card:hover,.mission-card:hover{transform:translateY(-4px)!important;box-shadow:0 15px 34px rgba(39,32,89,.11)!important}
+/* One button system */
+button,.btn,.feature-btn,.about-btn,.login-btn,input[type=submit]{background:linear-gradient(110deg,var(--cv-primary),#8b78ff)!important;color:#fff!important;border:0!important;border-radius:11px!important;padding:11px 18px!important;font-weight:650!important;text-decoration:none!important;cursor:pointer}
+button:hover,.btn:hover,.feature-btn:hover,.about-btn:hover,.login-btn:hover,input[type=submit]:hover{background:linear-gradient(110deg,var(--cv-primary-dark),var(--cv-primary))!important;transform:translateY(-1px)}
+.feature-btn.alt{background:linear-gradient(110deg,var(--cv-accent),#ff9a78)!important}
+/* Inputs and tables */
+input:not([type=checkbox]):not([type=radio]),select,textarea,.feature-input{background:#fff!important;border:1px solid #dedbea!important;border-radius:11px!important;padding:12px 14px!important;color:var(--cv-ink)!important;max-width:100%}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:var(--cv-primary)!important;box-shadow:0 0 0 3px rgba(109,92,240,.12)!important}
+table{border-collapse:collapse!important;width:100%}th{background:#f1efff!important;color:#5141a8!important}th,td{border-bottom:1px solid var(--cv-border)!important;padding:13px!important;text-align:left}
+/* Shared student/admin dashboard shell */
+body.student-theme,body.admin-theme{background:var(--cv-bg)!important;color:var(--cv-ink)!important}
+.student-theme .dashboard-sidebar,.admin-theme .dashboard-sidebar,.admin-theme .sidebar{background:linear-gradient(180deg,#25213f 0%,#302956 100%)!important;color:#fff!important;box-shadow:8px 0 28px rgba(35,29,75,.08)!important}
+.student-theme .dashboard-logo,.admin-theme .dashboard-logo{color:#fff!important;font-weight:800!important}.student-theme .dashboard-logo i,.admin-theme .dashboard-logo i{color:#ff9b7f!important}
+.student-theme .sidebar-menu a,.admin-theme .sidebar-menu a,.admin-theme .nav-menu a{border-radius:11px!important;transition:all .2s ease!important}
+.student-theme .sidebar-menu a:hover,.student-theme .sidebar-menu a.active,.admin-theme .sidebar-menu a:hover,.admin-theme .sidebar-menu a.active,.admin-theme .nav-menu a:hover,.admin-theme .nav-menu a.active{background:linear-gradient(100deg,var(--cv-primary),#8b78ff)!important;color:#fff!important;transform:translateX(2px)}
+.student-theme .dashboard-main,.admin-theme .dashboard-main{background:var(--cv-bg)!important}
+.student-theme .dashboard-topbar,.admin-theme .dashboard-topbar{background:rgba(255,255,255,.96)!important;border:1px solid var(--cv-border)!important;border-radius:16px!important;box-shadow:var(--cv-shadow)!important}
+.student-theme .dashboard-topbar h2,.admin-theme .dashboard-topbar h2{color:var(--cv-ink)!important;font-weight:750!important}
+.student-theme .dashboard-topbar p,.admin-theme .dashboard-topbar p{color:var(--cv-muted)!important}
+.student-theme .dashboard-main .stat-card,.admin-theme .dashboard-main .stat-card,.student-theme .dashboard-main .content-card,.admin-theme .dashboard-main .content-card,.student-theme .dashboard-main .table-container,.admin-theme .dashboard-main .table-container,.student-theme .dashboard-main .form-container,.admin-theme .dashboard-main .form-container,.student-theme .dashboard-main .card,.admin-theme .dashboard-main .card{border:1px solid var(--cv-border)!important;border-radius:16px!important;box-shadow:var(--cv-shadow)!important}
+/* Feature pages retain one common content canvas */
+body.student-theme:has(.feature-wrap){min-height:100vh;background:radial-gradient(circle at 8% 5%,#fff0e9 0,transparent 27%),radial-gradient(circle at 95% 95%,#eeeaff 0,transparent 30%),var(--cv-bg)!important}
+.feature-icon,.rank{color:var(--cv-primary)!important}.status-ok{color:#16834a!important}.status-no{color:#c0392b!important}
+/* Mobile */
+@media(max-width:700px){.feature-wrap{padding:0 14px!important;margin:20px auto!important}.feature-hero{padding:21px!important}.feature-grid{grid-template-columns:1fr!important}.feature-card{padding:18px!important}header:not(.dashboard-topbar){padding:14px 5%!important}table{min-width:580px}}

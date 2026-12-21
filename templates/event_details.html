@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ event.title }} | CampusVibe</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#fbf8ff;color:#34234f}
+nav{background:white;padding:18px 8%;display:flex;justify-content:space-between;align-items:center;box-shadow:0 3px 20px #5c3b8a12}
+.logo{font-size:25px;font-weight:800;color:#7542bd}
+.logo span{color:#ed65a7}
+nav a{color:#57476e;text-decoration:none;margin-left:20px;font-size:14px;font-weight:600}
+.hero{background:linear-gradient(130deg,#e7dcff,#ffdeed);padding:65px 20px;text-align:center}
+.hero h1{font-size:40px;color:#452d70;margin:12px 0}
+.tag{background:white;color:#8a53c6;padding:7px 16px;border-radius:20px;font-size:12px;font-weight:700}
+.container{max-width:1000px;margin:45px auto;padding:0 20px}
+.layout{display:grid;grid-template-columns:1.5fr 1fr;gap:25px}
+.box{background:white;border-radius:22px;padding:28px;box-shadow:0 8px 30px #67428d12}
+.box h2{color:#6840a5;margin-bottom:17px;font-size:22px}
+.box p{color:#796b89;font-size:14px;line-height:1.9}
+.info{display:flex;gap:13px;align-items:center;padding:15px 0;border-bottom:1px solid #f0eaf7;font-size:13px;color:#6d5c80}
+.info:last-child{border:0}
+.icon{font-size:23px}
+.action{margin-top:22px}
+.btn{display:block;text-align:center;text-decoration:none;background:linear-gradient(120deg,#8651d5,#ed69a8);color:white;padding:13px 15px;border-radius:25px;font-weight:700;font-size:13px;margin-top:12px;border:0;cursor:pointer;width:100%;font-family:inherit}
+.secondary{background:#f0e7ff;color:#7542bd}
+.note{background:#fff2f8;padding:14px;border-radius:13px;color:#9b5581;font-size:12px;margin-top:15px}
+footer{text-align:center;padding:25px;color:#88799a;font-size:13px}
+@media(max-width:750px){nav{flex-wrap:wrap;gap:10px}nav a{margin:5px}.hero h1{font-size:30px}.layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+ <div class="logo">Campus<span>Vibe</span> 🎓</div>
+ <div>
+  <a href="{{ url_for('home') }}">Home</a>
+  <a href="{{ url_for('events') }}">Events</a>
+  <a href="{{ url_for('about') }}">About</a>
+  <a href="{{ url_for('faq') }}">FAQ</a>
+  <a href="{{ url_for('contact') }}">Contact</a>
+ </div>
+</nav>
+
+<section class="hero">
+ <span class="tag">{{ event.category or 'CAMPUS EVENT' }}</span>
+ <h1>{{ event.title }}</h1>
+ <p>Get ready for an exciting campus experience! ✨</p>
+</section>
+
+<main class="container">
+ <div class="layout">
+
+  <section class="box">
+   <h2>About This Event 💜</h2>
+   <p>
+    {{ event.description or 'Get ready to participate in this exciting campus event. Join other students, learn new things and create unforgettable memories.' }}
+   </p>
+
+   <div class="note">
+    🎉 Don't miss this opportunity to learn, participate and connect with your campus community!
+   </div>
+  </section>
+
+  <aside class="box">
+   <h2>Event Information</h2>
+
+   <div class="info"><span class="icon">📅</span><div><b>Date</b><br>{{ event.event_date or 'To be announced' }}</div></div>
+   <div class="info"><span class="icon">⏰</span><div><b>Time</b><br>{{ event.event_time or 'To be announced' }}</div></div>
+   <div class="info"><span class="icon">📍</span><div><b>Venue</b><br>{{ event.venue or 'To be announced' }}</div></div>
+   <div class="info"><span class="icon">🪑</span><div><b>Total Seats</b><br>{{ event.seats if event.seats else 'Not specified' }}</div></div>
+
+   <div class="action">
+    {% if session.get('user_id') and session.get('role') == 'student' %}
+     <form method="POST" action="{{ url_for('register_for_event', event_id=event.id) }}">
+      <button class="btn" type="submit">Register for Event →</button>
+     </form>
+     <form method="POST" action="{{ url_for('toggle_wishlist', event_id=event.id) }}">
+      <button class="btn secondary" type="submit">♡ Add to Wishlist</button>
+     </form>
+    {% elif not session.get('user_id') %}
+     <a class="btn" href="{{ url_for('login') }}">Login to Register →</a>
+    {% else %}
+     <a class="btn secondary" href="{{ url_for('events') }}">Explore More Events</a>
+    {% endif %}
+    <a class="btn secondary" href="{{ url_for('events') }}">← Back to Events</a>
+   </div>
+  </aside>
+
+ </div>
+</main>
+
+<footer>© 2026 CampusVibe. Make every campus moment count! 💜</footer>
+</body>
+</html>

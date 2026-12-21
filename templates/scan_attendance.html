@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Scan Attendance | CampusVibe</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <script src="https://unpkg.com/html5-qrcode"></script>
+
+    <style>
+        .scanner-container {
+            max-width: 650px;
+            margin: 35px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,.06);
+        }
+
+        #reader {
+            width: 100%;
+            max-width: 450px;
+            margin: 25px auto;
+        }
+
+        .scan-result {
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .scan-success {
+            background: #e2f8e9;
+            color: #168344;
+        }
+
+        .scan-error {
+            background: #ffe8e8;
+            color: #c62828;
+        }
+
+        .scan-btn {
+            padding: 12px 22px;
+            background: #6c63ff;
+            border: none;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body class="dashboard-body">
+
+<aside class="dashboard-sidebar">
+
+    <div class="dashboard-logo">
+        <i class="fas fa-graduation-cap"></i>
+        <span>CampusVibe</span>
+    </div>
+
+    <div class="sidebar-profile">
+        <div class="profile-avatar">
+            <i class="fas fa-user-tie"></i>
+        </div>
+
+        <h3>{{ session.get('name', 'Organizer') }}</h3>
+        <p>Event Organizer</p>
+    </div>
+
+    <nav class="sidebar-menu">
+
+        <a href="#">
+            <i class="fas fa-chart-pie"></i> Dashboard
+        </a>
+
+        <a href="#">
+            <i class="fas fa-users"></i> Participants
+        </a>
+
+        <a href="#" class="active">
+            <i class="fas fa-qrcode"></i> Scan Attendance
+        </a>
+
+        <a href="#">
+            <i class="fas fa-bell"></i> Notifications
+        </a>
+
+        <a href="{{ url_for('logout') }}" class="logout-link">
+            <i class="fas fa-right-from-bracket"></i> Logout
+        </a>
+
+    </nav>
+
+</aside>
+
+
+<main class="dashboard-main">
+
+    <header class="dashboard-topbar">
+        <div>
+            <h2>QR Attendance Scanner</h2>
+            <p>Scan student QR passes to mark attendance.</p>
+        </div>
+    </header>
+
+
+    <section class="scanner-container">
+
+        <i class="fas fa-qrcode"
+           style="font-size:55px;color:#6c63ff;"></i>
+
+        <h2>Scan Student QR Pass</h2>
+
+        <p>
+            Select an event and scan the student's digital pass.
+        </p>
+
+        <br>
+
+        <label for="eventSelect"><strong>Select Event</strong></label>
+
+        <br><br>
+
+        <select id="eventSelect"
+                style="padding:12px;width:100%;max-width:350px;border:1px solid #ddd;border-radius:8px;">
+
+            <option value="">Choose Event</option>
+
+            {% for event in my_events|default([]) %}
+            <option value="{{ event.id }}">
+                {{ event.title }}
+            </option>
+            {% endfor %}
+
+        </select>
+
+
+        <div id="reader"></div>
+
+        <button class="scan-btn" onclick="startScanner()">
+            <i class="fas fa-camera"></i> Start Scanner
+        </button>
+
+        <button class="scan-btn"
+                onclick="stopScanner()"
+                style="background:#555;">
+            Stop Scanner
+        </button>
+
+
+        <div id="scanResult" class="scan-result"></div>
+
+    </section>
+
+</main>
+
+
+<script>
+
+let scanner = null;
+
+function showResult(message, success) {
+
+    const result = document.getElementById("scanResult");
+
+    result.style.display = "block";
+
+    result.className = success
+        ? "scan-result scan-success"
+        : "scan-result scan-error";
+
+    result.innerText = message;
+}
+
+
+function startScanner() {
+
+    const eventId = document.getElementById("eventSelect").value;
+
+    if (!eventId) {
+        showResult("Please select an event first.", false);
+        return;
+    }
+
+    if (!scanner) {
+        scanner = new Html5Qrcode("reader");
+    }
+
+    scanner.start(
+        { facingMode: "environment" },
+        { fps: 10, qrbox: 250 },
+
+        function(decodedText) {
+
+            scanner.pause(true);
+
+            fetch("/api/attendance/scan", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    qr_data: decodedText,
+                    event_id: eventId
+                })
+
+            })
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                showResult(
+                    data.message || "Attendance request completed.",
+                    data.success === true
+                );
+
+                if (data.success) {
+                    setTimeout(() => scanner.resume(), 2000);
+                }
+
+            })
+
+            .catch(() => {
+
+                showResult(
+                    "Attendance service is not connected yet.",
+                    false
+                );
+
+                setTimeout(() => scanner.resume(), 2000);
+
+            });
+
+        }
+
+    ).catch(error => {
+
+        showResult("Unable to access camera. Please allow camera permission.", false);
+
+    });
+
+}
+
+
+function stopScanner() {
+
+    if (scanner && scanner.isScanning) {
+
+        scanner.stop().then(() => {
+            showResult("Scanner stopped.", true);
+        });
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>

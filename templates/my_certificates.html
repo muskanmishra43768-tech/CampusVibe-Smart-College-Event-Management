@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Certificates | CampusVibe</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Poppins,sans-serif;background:#faf7ff;color:#392653}
+.sidebar{position:fixed;width:245px;height:100vh;background:white;padding:25px 17px;box-shadow:4px 0 25px #60418a12}
+.logo{font-size:23px;font-weight:800;color:#7542bd;margin:0 10px 35px}
+.logo span{color:#ec68a8}
+.menu a{display:block;text-decoration:none;color:#796b8c;padding:13px 14px;border-radius:12px;margin-bottom:7px;font-size:13px;font-weight:600}
+.menu a:hover,.menu a.active{background:#f1e8ff;color:#814ec4}
+.main{margin-left:245px;padding:35px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.topbar h1{font-size:27px;color:#49306c}
+.profile{background:white;padding:11px 17px;border-radius:25px;font-size:13px}
+.hero{background:linear-gradient(120deg,#8351cc,#e66ca9);padding:30px;border-radius:22px;color:white;margin-bottom:28px}
+.hero h2{font-size:24px;margin-bottom:8px}
+.hero p{font-size:13px;opacity:.9}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.certificate{background:white;border-radius:20px;padding:25px;box-shadow:0 8px 25px #67428d10}
+.certificate-top{display:flex;justify-content:space-between;align-items:center}
+.certificate-top .icon{font-size:35px}
+.verified{background:#e8faef;color:#26965a;padding:6px 12px;border-radius:20px;font-size:10px;font-weight:700}
+.certificate h3{font-size:18px;color:#56367f;margin:17px 0 10px}
+.certificate p{font-size:12px;color:#887b98;line-height:2}
+.download{display:inline-block;margin-top:18px;text-decoration:none;color:white;background:linear-gradient(120deg,#8651d5,#ed69a8);padding:11px 18px;border-radius:22px;font-size:12px;font-weight:600}
+.empty{background:white;border-radius:22px;text-align:center;padding:55px;color:#897b9b}
+.empty h2{color:#67409f;margin:12px 0}
+@media(max-width:850px){.grid{grid-template-columns:1fr}}
+@media(max-width:750px){
+.sidebar{width:70px;padding:20px 8px}.logo{font-size:0}
+.menu a{font-size:0;text-align:center}.main{margin-left:70px;padding:18px}
+.topbar h1{font-size:20px}
+}
+</style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+ <div class="logo">Campus<span>Vibe</span> 🎓</div>
+ <div class="menu">
+  <a href="{{ url_for('student_dashboard') }}">🏠 Dashboard</a>
+  <a href="{{ url_for('events') }}">🎉 Explore Events</a>
+  <a href="{{ url_for('my_registrations') }}">📋 My Registrations</a>
+  <a href="{{ url_for('my_qr_pass') }}">🎟️ My QR Pass</a>
+  <a href="{{ url_for('my_certificates') }}" class="active">🏅 Certificates</a>
+  <a href="{{ url_for('my_wishlist') }}">💜 My Wishlist</a>
+  <a href="{{ url_for('notifications') }}">🔔 Notifications</a>
+  <a href="{{ url_for('my_profile') }}">👤 My Profile</a>
+  <a href="{{ url_for('logout') }}">🚪 Logout</a>
+ </div>
+</aside>
+
+<main class="main">
+
+ <div class="topbar">
+  <h1>My Certificates 🏅</h1>
+  <div class="profile">👋 {{ session.get('name','Student') }}</div>
+ </div>
+
+ <section class="hero">
+  <h2>Your Achievements Deserve Recognition! ✨</h2>
+  <p>Download and keep your participation certificates in one place.</p>
+ </section>
+
+ {% if certificates %}
+ <div class="grid">
+
+  {% for certificate in certificates %}
+  <div class="certificate">
+
+   <div class="certificate-top">
+    <div class="icon">🏆</div>
+    <span class="verified">✓ VERIFIED ATTENDANCE</span>
+   </div>
+
+   <h3>{{ certificate.title }}</h3>
+
+   <p>
+    📅 Event Date: {{ certificate.event_date or 'Not available' }}<br>
+    🕒 Attendance: {{ certificate.marked_at or 'Recorded' }}
+   </p>
+
+   <a class="download"
+      href="{{ url_for('download_certificate', event_id=certificate.event_id) }}">
+      Download Certificate ↓
+   </a>
+
+  </div>
+  {% endfor %}
+
+ </div>
+
+ {% else %}
+ <div class="empty">
+  <div style="font-size:55px">🎓</div>
+  <h2>No Certificates Yet</h2>
+  <p>Your certificates will appear here after event attendance is recorded.</p>
+  <a href="{{ url_for('events') }}" class="download">Explore Events →</a>
+ </div>
+ {% endif %}
+
+</main>
+</body>
+</html>

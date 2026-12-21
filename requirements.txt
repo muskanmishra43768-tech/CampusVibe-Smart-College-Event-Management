@@ -1,0 +1,5 @@
+Flask
+qrcode[pil]
+reportlab
+openpyxl
+gunicorn
