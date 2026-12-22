@@ -48,6 +48,21 @@ def add_column_if_missing(conn, table, column, definition):
 
 
 def init_db():
+        # RESET EXISTING ADMIN PASSWORD
+    reset_password = os.environ.get("RESET_ADMIN_PASSWORD", "")
+
+    if reset_password:
+        conn.execute(
+            """
+            UPDATE users
+            SET password = ?
+            WHERE email = ? AND role = 'admin'
+            """,
+            (
+                generate_password_hash(reset_password),
+                INITIAL_ADMIN_EMAIL
+            )
+        )
     """Create new tables and safely add columns to an existing database."""
     conn = get_db()
 
