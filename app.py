@@ -190,7 +190,21 @@ def init_db():
             INITIAL_ADMIN_EMAIL,
             generate_password_hash(INITIAL_ADMIN_PASSWORD)
         ))
+# RESET EXISTING ADMIN PASSWORD
+reset_password = os.environ.get("RESET_ADMIN_PASSWORD", "")
 
+if reset_password:
+    conn.execute(
+        """
+        UPDATE users
+        SET password = ?
+        WHERE email = ? AND role = 'admin'
+        """,
+        (
+            generate_password_hash(reset_password),
+            INITIAL_ADMIN_EMAIL
+        )
+    )
     conn.commit()
     conn.close()
 
