@@ -1,4 +1,13 @@
+import os
+import io
+import sqlite3
+import secrets
 
+from flask import Flask
+
+app = Flask(__name__)
+
+app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
 def init_db():
     """Create tables, migrate existing database and initialize admin."""
 
